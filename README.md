@@ -1,15 +1,27 @@
-An automated Python project that collects real-time news about European Union policy from official EU bodies and leading specialized outlets and rewrites them into structured, highly analytical morning briefings in the classic Politico Playbook style using OpenAI.
-Instead of reading through dozens of different EU portals and newsletters, this tool automatically pulls raw articles, merges overlapping coverage, translates foreign text, and outputs executive-ready intelligence briefings directly into a database.
+# Brussels Briefing Generator
 
-Features
-Multi-Source Aggregation: Automatically fetches real-time updates from official EU institutions and specialized media (European Commission, European Parliament, Council of the EU, Euractiv, Politico EU).
-AI Synthesis: Uses OpenAI (gpt-4o-mini) with structured JSON responses to merge complex regulatory topics into a single, cohesive briefing.
-Playbook Journalistic Style: Applies a strictly serious, objective tone—structuring reports into Drive Time, What to Watch, and Policy Deep Dive sections using precise institutional EU nomenclature.
-Database Storage: Saves processed briefings, metadata, and source attributions into a local SQLite database (eu_playbook_news.db).
-Robust Networking: Built with custom headers and SSL context handling to prevent feed blocking and handle Mac environment certificate checks cleanly.
+An automated Python pipeline that collects the latest EU policy news from official EU institutions and specialized outlets and uses OpenAI to turn them into a structured morning briefing in the style of Politico Playbook, stored in a local database.
 
-Tech Stack
-Language: Python 3.10+
-Parsing: feedparser
-AI Processing: OpenAI API (gpt-4o-mini)
-Database: SQLite3
+> **Status:** Early prototype.
+
+## Features
+
+- **Multi-source aggregation:** Fetches the latest updates from the European Commission, European Parliament, Council of the EU, Euractiv and Politico Europe via RSS, and skips feeds that are unreachable.
+- **Playbook structure:** Uses `gpt-4o-mini` in JSON mode to write a headline, a one-sentence lead and three sections: Drive Time, What to Watch and Policy Deep Dive.
+- **Serious analytical tone:** Objective and precise, with correct EU terminology such as Trilogue, Coreper or Presidency of the Council, and non-English items translated into English.
+- **Fact guardrail:** The model may only use facts, dates and figures from the news items, so it never invents votes, meetings or deadlines.
+- **Output validation:** Checks that every section is present before saving the briefing.
+- **Secure networking:** Verifies SSL certificates using `certifi`, which also fixes missing certificates on macOS.
+- **Source tracking:** Saves each briefing with timestamp and the title and link of every source item in a local SQLite database (`eu_playbook_news.db`).
+
+## Usage
+
+```bash
+pip install -r requirements.txt
+export OPENAI_API_KEY="your-key"      # Windows PowerShell: $env:OPENAI_API_KEY="your-key"
+python brussels_briefing_generator.py
+```
+
+## Roadmap
+
+Clustering of overlapping stories · scheduled daily runs · email delivery · duplicate detection
